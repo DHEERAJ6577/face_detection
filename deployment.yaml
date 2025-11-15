@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: face-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: face-lab
+  template:
+    metadata:
+      labels:
+        app: face-lab
+    spec:
+      containers:
+      - name: face-lab
+        image: face-lab:v1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8000
